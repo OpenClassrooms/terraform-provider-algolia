@@ -1,17 +1,46 @@
-# See GitHub's docs for more information on this file:
-# https://docs.github.com/en/free-pro-team@latest/github/administering-a-repository/configuration-options-for-dependency-updates
 version: 2
-updates:
-  # Maintain dependencies for GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      # Check for updates to GitHub Actions every weekday
-      interval: "daily"
 
-  # Maintain dependencies for Go modules
-  - package-ecosystem: "gomod"
-    directory: "/"
+updates:
+  # Workflows GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      # Check for updates to Go modules every weekday
-      interval: "daily"
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Paris
+    labels: [dependabot, github-actions]
+    groups:
+      # Une seule PR par release de OpenClassrooms/github-actions, quel que soit le nombre de workflows (majeures incluses)
+      oc-github-actions:
+        patterns: ["OpenClassrooms/github-actions*"]
+      github-actions-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # Terraform (exemples du provider)
+  - package-ecosystem: terraform
+    directories: ["/examples/**/*"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Paris
+    labels: [dependabot, terraform]
+    groups:
+      terraform:
+        group-by: dependency-name
+
+  # Go (provider)
+  - package-ecosystem: gomod
+    directories: ["/"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Paris
+    labels: [dependabot, gomod]
+    groups:
+      gomod-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
