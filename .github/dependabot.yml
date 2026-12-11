@@ -11,6 +11,10 @@ updates:
       timezone: Europe/Paris
     labels: [dependabot, github-actions]
     groups:
+      # Mises à jour de sécurité : une PR dédiée, séparée des montées de version (prioritaire)
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
       # Une seule PR par release de OpenClassrooms/github-actions, quel que soit le nombre de workflows (majeures incluses)
       oc-github-actions:
         patterns: ["OpenClassrooms/github-actions*"]
@@ -28,6 +32,10 @@ updates:
       timezone: Europe/Paris
     labels: [dependabot, terraform]
     groups:
+      # Mises à jour de sécurité : une PR dédiée, séparée des montées de version (prioritaire)
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
       terraform:
         group-by: dependency-name
 
@@ -41,6 +49,10 @@ updates:
       timezone: Europe/Paris
     labels: [dependabot, gomod]
     groups:
+      # Mises à jour de sécurité : une PR dédiée, séparée des montées de version (prioritaire)
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
       gomod-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
