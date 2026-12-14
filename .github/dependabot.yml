@@ -32,10 +32,6 @@ updates:
       timezone: Europe/Paris
     labels: [dependabot, terraform]
     groups:
-      # Mises à jour de sécurité : une PR dédiée, séparée des montées de version (prioritaire)
-      security-updates:
-        applies-to: security-updates
-        patterns: ["*"]
       terraform:
         group-by: dependency-name
 
